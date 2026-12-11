@@ -18,6 +18,12 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 - Modularização do código em funções e arquivos independentes.
 - Limite de três tentativas de senha por sessão de autenticação.
 - Ocultação de senhas com asteriscos durante a digitação.
+- Alteração de senha com validação da senha atual.
+- Limite de três tentativas durante a alteração de senha.
+- Impedimento da retulização da senha atual.
+- Confirmação de nova senha.
+- Geração de um novo hash e salt após a alteração.
+- Tratamento de erros nas transações do banco de dados.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -61,8 +67,8 @@ O banco de dados será criado automaticamente na primeira execução. Não é ne
 ## 📌 Próximas melhorias
 
 - [x] Limitar tentativas de autenticação pelo SQLite.
-- [ ] Ocultar a senha durante a digitação.
-- [ ] Implementar alteração de senha.
+- [x] Ocultar a senha durante a digitação.
+- [x] Implementar alteração de senha.
 - [ ] Implementar bloqueio persistente de usuários.
 - [ ] Criar interface gráfica.
 - [ ] Implementar testes automatizados.

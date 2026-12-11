@@ -1,5 +1,5 @@
 
-from banco import criar_tabela, cadastrar_usuario 
+from banco import criar_tabela, cadastrar_usuario, alterar_senha
 from consulta import validar_login
 
 
@@ -30,24 +30,10 @@ while True:
 
     elif acesso_menu == 2:
         cadastrar_usuario()
-        # while True:
-        #     novo_login = input("Digite seu login: ")
         
-        
-        #     if novo_login in usuarios:
-        #         print("Esse login já existe!")
-        #         continue
-        #     else:
-        #         print("Login liberado")
-          
-        
-        #     nova_senha = input("Digita sua senha: ")
-        #     usuarios[novo_login] = nova_senha
-        #     print("Senha cadastrada com sucesso!")
-        #     break
 
     elif acesso_menu == 3:
-         pass
+         alterar_senha()        
 
     elif acesso_menu == 4:
             print("Operação encerrada!")

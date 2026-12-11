@@ -22,6 +22,7 @@ def validar_login():
     """, (login,))
 
     resultado = cursor.fetchone()
+    
     if resultado is None:
         print("Login Inválido!")
 
