@@ -13,8 +13,8 @@ def validar_login():
 
 
     login = input("Digite seu login: ")
-    
 
+    
     cursor.execute("""
         SELECT senha_hash, salt FROM usuarios
         WHERE login = ?
@@ -23,22 +23,41 @@ def validar_login():
     resultado = cursor.fetchone()
     if resultado is None:
         print("Login Inválido!")
+
     else:
-        senha = input("Digite sua senha: ")
-        print("Usuario encontrado!")
         hash_cadastrado = resultado[0]
-        salt_cadastrado = resultado[1]
-        senha_digitada = senha
-        senha_bytes = senha_digitada.encode()
+        salt_cadastrado = resultado[1]    
         salt_bytes = bytes.fromhex(salt_cadastrado)
-        hash_digitado = hashlib.pbkdf2_hmac("sha256", senha_bytes, salt_bytes, 600000)
+        print("Usuario encontrado!")
 
-        hash_hex = hash_digitado.hex()
-        if hash_hex == hash_cadastrado:
-            print("Login efetuado com sucesso!")
-        else:
-            print("Senha incorreta!")
+        tentativas = 0
+        limite_tentativas = 3
+        
+        while True:
 
+            senha = input("Digite sua senha: ")
+                       
+            
+            senha_bytes = senha.encode()
+            
+            hash_digitado = hashlib.pbkdf2_hmac("sha256", senha_bytes, salt_bytes, 600000)
+            
+            
+            hash_hex = hash_digitado.hex()
 
-
+            if hash_hex == hash_cadastrado:
+                print("Login efetuado com sucesso!")
+                break
+            else:
+  
+                tentativas += 1
+                tentativas_restantes = limite_tentativas - tentativas
+                                
+                if tentativas == limite_tentativas:
+                    print("Acesso bloqueado!")
+                    break
+                else:
+                    print("Senha incorreta! Digite a senha novamente.")
+                    print(f"Restam {tentativas_restantes} tentativas.")                              
+                   
     conexao.close()

@@ -28,42 +28,7 @@ while True:
     elif acesso_menu == 1:
         print("Você escolheu fazer login!")
         validar_login()
-        # while True:
-        #     login = input("Digite seu login: ")
-
-        #     if login not in usuarios:
-        #         print("Login Inválido! Digite Novamente.")
-        #         continue
-        #     else:
-        #         break
-
-
-        # tentativas = 0
-        # limite_tentativas = 3
-        # tentativas_restantes = 0
-
-
-        # while True:
-        #     senha = input("Digite sua senha: ")
-            
-
-        #     if senha != usuarios[login]:
-                
-        #         tentativas += 1
-        #         tentativas_restantes = limite_tentativas - tentativas
-                
-        #         if tentativas == limite_tentativas:
-        #             print("Acesso bloqueado!")
-        #             break
-        #         else:
-        #             print("Senha incorreta! Digite a senha novamente.")
-        #             print(f"Restam {tentativas_restantes} tentativas.")
-
-        #     else:
-        #         print("Login efetuado com sucesso!")
-        #         break    
-
-    
+                    
 
     elif acesso_menu == 2:
         cadastrar_usuario()

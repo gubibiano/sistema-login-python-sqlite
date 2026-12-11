@@ -16,6 +16,7 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 - Validação de usuários duplicados.
 - Tratamento de exceções.
 - Modularização do código em funções e arquivos independentes.
+- Limite de três tentativas de senha por sessão de autenticação.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -57,7 +58,7 @@ O banco de dados será criado automaticamente na primeira execução. Não é ne
 
 ## 📌 Próximas melhorias
 
-- [ ] Limitar tentativas de autenticação pelo SQLite.
+- [x] Limitar tentativas de autenticação pelo SQLite.
 - [ ] Ocultar a senha durante a digitação.
 - [ ] Implementar alteração de senha.
 - [ ] Implementar bloqueio persistente de usuários.
