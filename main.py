@@ -3,8 +3,6 @@ from banco import criar_tabela, cadastrar_usuario
 from consulta import validar_login
 
 
-
-
 menu_acesso = {
     1: "Fazer Login",
     2: "Cadastrar novo usuário",

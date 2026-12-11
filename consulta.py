@@ -1,5 +1,6 @@
 import sqlite3
 import hashlib
+import getpass
 from pathlib import Path
 caminho_banco = Path(__file__).parent / "usuarios.db"
 
@@ -35,7 +36,7 @@ def validar_login():
         
         while True:
 
-            senha = input("Digite sua senha: ")
+            senha = getpass.getpass("Digite sua senha: ", echo_char="*")
                        
             
             senha_bytes = senha.encode()

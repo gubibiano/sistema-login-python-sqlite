@@ -17,6 +17,7 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 - Tratamento de exceções.
 - Modularização do código em funções e arquivos independentes.
 - Limite de três tentativas de senha por sessão de autenticação.
+- Ocultação de senhas com asteriscos durante a digitação.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -37,7 +38,8 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 
 ## ▶️ Como executar
 
-Tenha o Python instalado em seu computador.
+Tenha o Python 3.14 ou superior instalado em seu computador.
+Não é necessário instalar bibliotecas externas.
 
 Abra o terminal na pasta do projeto e execute:
 

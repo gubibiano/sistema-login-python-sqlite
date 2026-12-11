@@ -1,6 +1,7 @@
 import sqlite3
 import hashlib
 import secrets
+import getpass
 from pathlib import Path
 caminho_banco = Path(__file__).parent / "usuarios.db"
 
@@ -33,7 +34,7 @@ def cadastrar_usuario():
     salt = secrets.token_hex(16)
 
     login = input("Digite seu login para cadastro: ")
-    senha = input("Digite sua senha: ")
+    senha = getpass.getpass("Digite sua senha: ", echo_char="*")
     senha_bytes = senha.encode()
 
 
