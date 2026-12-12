@@ -2,7 +2,7 @@ import sqlite3
 import secrets
 import getpass
 from pathlib import Path
-from seguranca import gerar_hash
+from seguranca import gerar_hash, validar_senha, validar_login
 caminho_banco = Path(__file__).parent / "usuarios.db"
 
 
@@ -33,8 +33,22 @@ def cadastrar_usuario():
 
     salt = secrets.token_hex(16)
 
-    login = input("Digite seu login para cadastro: ")
-    senha = getpass.getpass("Digite sua senha: ", echo_char="*")
+    while True:
+
+        login = input("Digite seu login para cadastro: ")
+        if validar_login(login):
+            break
+        else:
+            print("O nome de usuário não pode estar vazio!")
+
+    
+    while True:
+        
+        senha = getpass.getpass("Digite sua senha: ", echo_char="*")
+        if validar_senha(senha):
+            break
+        else:
+            print("A senha deve possuir pelo menos 8 caracteres!")
 
     hash_hex = gerar_hash(senha, salt)
     
@@ -70,8 +84,8 @@ def alterar_senha():
         print("Usuário encontrado!")
         hash_cadastrado = resultado[0]
         salt_cadastrado = resultado[1]    
-        # salt_bytes = bytes.fromhex(salt_cadastrado)
 
+        
         tentativas = 0
         limite_tentativas = 3
 
@@ -100,6 +114,10 @@ def alterar_senha():
         while True:
 
             nova_senha = getpass.getpass("Digite sua nova senha: ", echo_char="*")
+            if not validar_senha(nova_senha):
+                print("A senha deve ter pelo menos 8 caracteres!")
+                continue
+
             confirmar_senha = getpass.getpass("Digite novamente sua senha: ", echo_char="*")
 
             if nova_senha == senha:

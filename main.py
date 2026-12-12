@@ -1,3 +1,4 @@
+
 from banco import criar_tabela, cadastrar_usuario, alterar_senha
 from consulta import validar_login
 
@@ -16,7 +17,12 @@ while True:
 
     for numero, menu in menu_acesso.items():
         print(f"[{numero}] {menu}")
-    acesso_menu = int(input("Digite seu menu: "))
+
+    try:
+        acesso_menu = int(input("Digite o menu: "))
+    except ValueError:
+        print("Você precisa digitar um numero!")
+        continue
 
     if acesso_menu not in menu_acesso:
         print("Opção inválida!")

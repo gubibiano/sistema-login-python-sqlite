@@ -27,6 +27,11 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 - Centralização da geração de hashes no módulo seguranca.py.
 - Reutilização de funções seguindo princípio DRY.
 - Separação de responsabilidades entre os módulos.
+- Validação de senhas com no mínimo oito caracteres.
+- Impedimento de nomes de usuários vazios.
+- Reutilização de funções de validação.
+- Tratamento de entradas inválidas no menu principal.
+- Tratamento de exceções com ValueError.
 
 ## 🛠️ Tecnologias utilizadas
 
