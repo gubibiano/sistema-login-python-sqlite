@@ -1,8 +1,8 @@
 import sqlite3
-import hashlib
 import secrets
 import getpass
 from pathlib import Path
+from seguranca import gerar_hash
 caminho_banco = Path(__file__).parent / "usuarios.db"
 
 
@@ -35,15 +35,9 @@ def cadastrar_usuario():
 
     login = input("Digite seu login para cadastro: ")
     senha = getpass.getpass("Digite sua senha: ", echo_char="*")
-    senha_bytes = senha.encode()
 
-
-    salt_bytes = bytes.fromhex(salt)
-    senha_hash = hashlib.pbkdf2_hmac("sha256", senha_bytes, salt_bytes, 600000)
-
-    hash_hex = senha_hash.hex()
-
-
+    hash_hex = gerar_hash(senha, salt)
+    
     try:
         cursor.execute("""
             INSERT INTO usuarios (login, senha_hash, salt)
@@ -76,7 +70,7 @@ def alterar_senha():
         print("Usuário encontrado!")
         hash_cadastrado = resultado[0]
         salt_cadastrado = resultado[1]    
-        salt_bytes = bytes.fromhex(salt_cadastrado)
+        # salt_bytes = bytes.fromhex(salt_cadastrado)
 
         tentativas = 0
         limite_tentativas = 3
@@ -85,9 +79,8 @@ def alterar_senha():
         while True:
             senha = getpass.getpass("Digite sua senha antiga: ", echo_char="*")
 
-            senha_bytes = senha.encode()
-            hash_digitado = hashlib.pbkdf2_hmac("sha256", senha_bytes, salt_bytes, 600_000)
-            hash_hex = hash_digitado.hex()
+            hash_hex = gerar_hash(senha, salt_cadastrado)
+            
 
             if hash_hex == hash_cadastrado:
                 print("Senha atual validada com sucesso!")
@@ -117,10 +110,8 @@ def alterar_senha():
                 print("Senhas coincidem!")
 
                 novo_salt = secrets.token_hex(16)
-                nova_senha_bytes = nova_senha.encode()
-                nova_salt_bytes = bytes.fromhex(novo_salt)
-                nova_senha_hash = hashlib.pbkdf2_hmac("sha256", nova_senha_bytes, nova_salt_bytes, 600_000)
-                nova_hash_hex = nova_senha_hash.hex()
+                nova_hash_hex = gerar_hash(nova_senha, novo_salt)
+
 
                 try:
                     cursor.execute("""

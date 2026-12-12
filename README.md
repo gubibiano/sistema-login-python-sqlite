@@ -24,6 +24,9 @@ O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos du
 - Confirmação de nova senha.
 - Geração de um novo hash e salt após a alteração.
 - Tratamento de erros nas transações do banco de dados.
+- Centralização da geração de hashes no módulo seguranca.py.
+- Reutilização de funções seguindo princípio DRY.
+- Separação de responsabilidades entre os módulos.
 
 ## 🛠️ Tecnologias utilizadas
 

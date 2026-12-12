@@ -1,13 +1,12 @@
 import sqlite3
-import hashlib
 import getpass
 from pathlib import Path
+from seguranca import gerar_hash
 caminho_banco = Path(__file__).parent / "usuarios.db"
 
 
 
 def validar_login():
-
 
     conexao = sqlite3.connect(caminho_banco)
     cursor = conexao.cursor()
@@ -29,7 +28,7 @@ def validar_login():
     else:
         hash_cadastrado = resultado[0]
         salt_cadastrado = resultado[1]    
-        salt_bytes = bytes.fromhex(salt_cadastrado)
+        
         print("Usuario encontrado!")
 
         tentativas = 0
@@ -38,14 +37,8 @@ def validar_login():
         while True:
 
             senha = getpass.getpass("Digite sua senha: ", echo_char="*")
-                       
-            
-            senha_bytes = senha.encode()
-            
-            hash_digitado = hashlib.pbkdf2_hmac("sha256", senha_bytes, salt_bytes, 600000)
-            
-            
-            hash_hex = hash_digitado.hex()
+
+            hash_hex = gerar_hash(senha, salt_cadastrado)
 
             if hash_hex == hash_cadastrado:
                 print("Login efetuado com sucesso!")

@@ -1,4 +1,3 @@
-
 from banco import criar_tabela, cadastrar_usuario, alterar_senha
 from consulta import validar_login
 
